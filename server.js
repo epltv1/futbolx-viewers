@@ -15,6 +15,34 @@ const events = new Map();
 const VIEWER_TIMEOUT = 45_000;
 
 // --------------------------------------------------
+// CORS
+// --------------------------------------------------
+
+const allowedOrigins = new Set([
+  "https://futbol-x.xyz",
+  "https://www.futbol-x.xyz",
+  "https://futbol-x.top",
+  "https://www.futbol-x.top"
+]);
+
+app.use((req, res, next) => {
+  const origin = req.headers.origin;
+
+  if (allowedOrigins.has(origin)) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+    res.setHeader("Vary", "Origin");
+  }
+
+  if (req.method === "OPTIONS") {
+    res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+    return res.sendStatus(204);
+  }
+
+  next();
+});
+
+// --------------------------------------------------
 // FutbolX Dashboard
 // --------------------------------------------------
 
